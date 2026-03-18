@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Engine Demo</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #1a1a1a; font-family: sans-serif; }
+        canvas { display: block;}
+        .controls { position: absolute; top: 10px; left: 10px; color: white; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <button>Button</button>
+
+    <script src="physics-engine.js"></script>
+
+    <script type="module">
+
+
+        const world = new World('canvas', window.innerWidth, window.innerHeight);
+
+        document.querySelector('button').addEventListener('click', () => {
+            world.start();
+        });
+
+        world.addBody(new Circle({
+            // --- Constructor Parameters ---
+
+            // 1. Position X (number)
+            // The horizontal center of the circle in pixels.
+            // 0 is the left edge of the canvas.
+            x: 586, 
+
+            // 2. Position Y (number)
+            // The vertical center of the circle in pixels.
+            // 0 is the top edge of the canvas.
+            y: 67, 
+
+            // 3. Radius (number)
+            // The distance from the center to the edge in pixels.
+            // Determines the size of the circle.
+            radius: 50, 
+
+            // 4. Mass (number)
+            // The weight of the object.
+            // Higher mass = harder to push, pushes lighter objects further.
+            // 0 = Infinite mass (immovable/static).
+            mass: 5, 
+
+            // 5. Is Static (boolean)
+            // true = The object is fixed in space (like a nail). It will not move.
+            // false = The object is dynamic and responds to gravity and collisions.
+            isStatic: false, 
+
+            // Image (string URL or Image object)
+            // The texture to draw on the circle.
+            // If provided, it overrides the 'color'.
+            // The image rotates with the circle.
+            image: "https://img.icons8.com/plasticine/100/morty-smith.png", 
+
+            // Restitution (number, 0.0 to >1.0)
+            // Controls how bouncy the object is.
+            // 0.0 = No bounce (like a lump of clay).
+            // 0.5 = Bounces back to 50% of the drop height.
+            // 1.0 = Perfect bounce (loses no energy).
+            // >1.0 = Super bounce (gains energy on collision).
+            bounce: 1.05, 
+
+            // Friction (number, 0.0 to 1.0)
+            // Controls how slippery the object is.
+            // 0.0 = Ice (slides forever).
+            // 1.0 = Rubber/Sandpaper (stops quickly when sliding).
+            // Also affects how much the object spins when it hits something at an angle.
+            friction: 0.3, 
+
+            // Gravity Scale (number)
+            // Multiplier for the world's gravity.
+            // 1.0 = Normal gravity (falls down).
+            // 0.0 = Zero gravity (floats in place).
+            // -1.0 = Anti-gravity (falls upwards).
+            // 0.5 = Low gravity (falls slowly like on the Moon).
+            gravity: 1.0,
+
+            // Color (string)
+            // The fill color of the circle if no image is provided.
+            // Accepts any CSS color: hex, rgb, rgba, hsl, or color names.
+            color: "#ff0000" 
+        }));
+
+        let images = [  "https://img.icons8.com/color/96/bmo.png",
+                        "https://img.icons8.com/color/96/keroppi.png",
+                        "https://img.icons8.com/color/96/rick-sanchez.png",
+                        'https://img.icons8.com/color/96/spongebob-squarepants.png',
+                        "https://img.icons8.com/color/96/tom.png",
+                        "https://img.icons8.com/color/96/joker-dc.png",
+                        "https://img.icons8.com/color/96/super-mario.png",
+                        "https://img.icons8.com/color/96/walter-white.png",
+                        "https://img.icons8.com/color/96/homer-simpson--v1.png",
+                        "https://img.icons8.com/plasticine/100/summer-smith.png",
+                        "https://img.icons8.com/plasticine/100/bt21-tata.png",
+                        "https://img.icons8.com/fluency/96/dipper-pines.png",
+                        "https://img.icons8.com/fluency/96/glenn-quagmire.png",
+                        "https://img.icons8.com/isometric/100/iron-man.png",
+                        "https://img.icons8.com/stickers/100/woody-woodpecker.png",
+                        "https://img.icons8.com/color/96/jerry.png",
+                        "https://img.icons8.com/plasticine/100/rick-sanchez.png"
+        ]
+
+        for(let image of images){
+
+            const x = Math.random() * (window.innerWidth - 100) + 50;
+            const y = Math.random() * (window.innerHeight / 2);
+
+            const size = Math.random() * (200 - 130) + 130;
+
+            let body = new Box({
+                x: x, 
+                y: y, 
+                width: size,
+                height: size,
+                mass: [50, 500], 
+                isStatic: false,
+                image: image,
+                bounce: 1,
+                gravity: 1,
+                friction: 0.4
+            });
+
+            world.addBody(body);
+
+        }
+
+
+    </script>
+</body>
+</html>
